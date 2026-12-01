@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "service_id": "t1-game-dec01",
+  "runtime": {
+    "profile": "node-22",
+    "command": [
+      "node",
+      "app.cjs"
+    ],
+    "port": 8080,
+    "memory_mib": 128,
+    "cpu": 1,
+    "pids": 32,
+    "websocket": true
+  },
+  "data": {
+    "kind": "sqlite",
+    "quota_mib": 64
+  },
+  "health": {
+    "path": "/healthz",
+    "version_path": "/version"
+  },
+  "domains": [
+    {
+      "kind": "sub",
+      "name": "t1-game-dec01.kimimrom.com"
+    }
+  ],
+  "read": {
+    "logs": false,
+    "metrics": false,
+    "db": {
+      "allow": {
+        "acceptance_marker": [
+          "id",
+          "label"
+        ]
+      }
+    }
+  },
+  "restore_check": {
+    "max_age_hours": 24,
+    "tables": {
+      "acceptance_marker": {
+        "min_rows": 1
+      }
+    }
+  }
+}
